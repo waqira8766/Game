@@ -1,0 +1,10 @@
+=== sculta-mcp ===
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"sculta-mcp","version":"0.4.6"}}}
+=== bonedry mcp ===
+{"id":1,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2024-11-05","serverInfo":{"name":"bonedry","version":"0.2.0"}}}
+=== hullyeah-mcp ===
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"hullyeah-mcp","version":"0.4.0"}}}
+=== jolteon-mcp ===
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"jolteon-mcp","version":"0.1.0"}}}
+=== rootcause mcp ===
+{"id":1,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2024-11-05","serverInfo":{"name":"rootcause","version":"0.1.0"}}}

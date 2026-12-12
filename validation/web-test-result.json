@@ -1,0 +1,130 @@
+{
+  "url": "http://127.0.0.1:8099/",
+  "started": "2026-12-12T04:46:10.896Z",
+  "console": [
+    "[log] Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+    "[log] OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "[log] Build configuration: Emscripten 6.0.12, single-threaded, no GDExtension support.",
+    "[log] NPC_ANIMATIONS [\"A_TPose\", \"Crouch_Fwd\", \"Crouch_Idle\", \"Dance\", \"Death01\", \"Driving\", \"Fixing_Kneeling\", \"Hit_Chest\", \"Hit_Head\", \"Idle\", \"Idle_Talking\", \"Idle_Torch\", \"Interact\", \"Jog_Fwd\", \"Jump\", \"Jump_Land\", \"Jump_Start\", \"PickUp_Table\", \"Pistol_Aim_Down\", \"Pistol_Aim_Neutral\", \"Pistol_Aim_Up\", \"Pistol_Idle\", \"Pistol_Reload\", \"Pistol_Shoot\", \"Punch_Cross\", \"Punch_Jab\", \"Push\", \"Roll\", \"Sitting_Enter\", \"Sitting_Exit\", \"Sitting_Idle\", \"Sitting_Talking\", \"Spell_Simple_Enter\", \"Spell_Simple_Exit\", \"Spell_Simple_Idle\", \"Spell_Simple_Shoot\", \"Sprint\", \"Swim_Fwd\", \"Swim_Idle\", \"Sword_Attack\", \"Sword_Idle\", \"Walk\", \"Walk_Formal\"]",
+    "[log] HERO_ANIMATIONS [\"walk\"]",
+    "[log] ASTRA_SMOKE_READY godot=4.8-stable (official) renderer=WebKit WebGL",
+    "[log] ASTRA_INTERACT 1",
+    "[log] ASTRA_INTERACT 2"
+  ],
+  "pageErrors": [],
+  "gl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Google)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "maxTexture": 8192
+  },
+  "initial": {
+    "anim": "walk",
+    "fps": 1,
+    "frames": 13,
+    "hasAnimPlayer": true,
+    "hasCrate": true,
+    "hasHero": true,
+    "hasNpc": true,
+    "initial": false,
+    "interactions": 0,
+    "npcAnim": "Idle",
+    "player": [
+      0,
+      0,
+      0
+    ],
+    "ready": true,
+    "t": 1.01666666666667
+  },
+  "before": {
+    "anim": "walk",
+    "fps": 1,
+    "frames": 29,
+    "hasAnimPlayer": true,
+    "hasCrate": true,
+    "hasHero": true,
+    "hasNpc": true,
+    "initial": false,
+    "interactions": 0,
+    "npcAnim": "Idle",
+    "player": [
+      0,
+      0,
+      0
+    ],
+    "ready": true,
+    "t": 3.15
+  },
+  "afterMove": {
+    "anim": "walk",
+    "fps": 1,
+    "frames": 33,
+    "hasAnimPlayer": true,
+    "hasCrate": true,
+    "hasHero": true,
+    "hasNpc": true,
+    "initial": false,
+    "interactions": 0,
+    "npcAnim": "Idle",
+    "player": [
+      0,
+      0,
+      -0.304368019104004
+    ],
+    "ready": true,
+    "t": 3.668395
+  },
+  "afterInteract": {
+    "anim": "walk",
+    "fps": 1,
+    "frames": 37,
+    "hasAnimPlayer": true,
+    "hasCrate": true,
+    "hasHero": true,
+    "hasNpc": true,
+    "initial": false,
+    "interactions": 1,
+    "npcAnim": "Idle",
+    "player": [
+      0,
+      0,
+      -0.304368019104004
+    ],
+    "ready": true,
+    "t": 4.2
+  },
+  "afterClick": {
+    "anim": "walk",
+    "fps": 2,
+    "frames": 54,
+    "hasAnimPlayer": true,
+    "hasCrate": true,
+    "hasHero": true,
+    "hasNpc": true,
+    "initial": false,
+    "interactions": 1,
+    "npcAnim": "Idle",
+    "player": [
+      0,
+      0,
+      -0.304368019104004
+    ],
+    "ready": true,
+    "t": 6.414475
+  },
+  "moved": true,
+  "interactionRegistered": true,
+  "anim": "walk",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "hasGL": true
+  },
+  "canvasPixels": {
+    "mean": 124.948974609375,
+    "nonBlackPct": 99.8291015625,
+    "uniqueColors": 216
+  },
+  "ok": true
+}

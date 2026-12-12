@@ -1,0 +1,80 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest_ambience.ogg-adaed54475b3353a723cfaae02341b7a.oggvorbisstr[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://assets/audio/forest_ambience.ogg.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/sword_attack.ogg-d38a92801b49867b631f9220331bd8c0.oggvorbisstr[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://assets/audio/sword_attack.ogg.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/hero_walk.glb-1e0efbd4bfaa88fd2ad2ff598df13563.scn[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://assets/characters/hero_walk.glb.import[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/ual1_standard.glb-07525d711179b0488aa81c438717c2bd.scn[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://assets/characters/ual1_standard.glb.import[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-ff2238de121192657dadfe5faac6ad2e-walk.bonemap.res[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/colormap.png-e71e9304db72390b6c234ef73c3a0f60.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/Textures/colormap.png.import[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/cart.glb-5d4aa7506bf5a6272c883d16b0c3b505.scn[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/cart.glb.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/fountain-round.glb-3f04eb0a85cb0f981599f8dcf805509e.scn[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/fountain-round.glb.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/lantern.glb-3634646db365c8f55f3157a21dd1efb4.scn[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/lantern.glb.import[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/roof-gable.glb-38254ec544fcfd3c296d629a8dc47e95.scn[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/roof-gable.glb.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/roof.glb-580be2fb723be0e06d5dff64c454226b.scn[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/roof.glb.import[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/stall.glb-2e6c2f52f9eb7adc6f7fe339fae14cb7.scn[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/stall.glb.import[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/tree.glb-7723c4d800ad0548a797210b7bb0adf8.scn[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/tree.glb.import[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-corner.glb-8f6024d2ccf57060df3aff576b5bd3f0.scn[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/wall-corner.glb.import[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-doorway-square.glb-cf0dddbebd9b110a23d815baf4fcc1ac.scn[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/wall-doorway-square.glb.import[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall.glb-643ad8ba33eda10f5893573315d19bb5.scn[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/wall.glb.import[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/windmill.glb-b15c4921528adf8a68eef0e2646e217e.scn[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://assets/kenney/town/windmill.glb.import[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_Plaster_BaseColor.png-95267ec5dfa1d69c2056962436fc4b84.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_Plaster_BaseColor.png.import[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_Plaster_Normal.png-7ba95f1250af4033b13e6669b3c5b310.ctex[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_Plaster_Normal.png.import[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_Plaster_ORM.png-1032f6bd681f2cafd4722a40eeff63cd.ctex[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_Plaster_ORM.png.import[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_RockTrim_BaseColor.png-b334d2642b1b1a14837d96a30359d00e.ctex[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_RockTrim_BaseColor.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_RockTrim_Normal.png-4025dfb28d9a539c9eefc8d28cddc65f.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_RockTrim_Normal.png.import[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_RockTrim_ORM.png-ee3d5ab9522444e17c94f8b5d39b5a4b.ctex[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_RockTrim_ORM.png.import[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_WoodTrim_BaseColor.png-d5ab85a43428b1d490a69f77b17d0af3.ctex[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_WoodTrim_BaseColor.png.import[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_WoodTrim_Normal.png-2b1606c284fd5287eaea946189c82d06.ctex[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_WoodTrim_Normal.png.import[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/T_WoodTrim_Roughness.png-44e715bbc06f2c4a8d07bfba9a4e0e18.ctex[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/T_WoodTrim_Roughness.png.import[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Wall_Plaster_Door_Flat.gltf-5676b5565bdfaeecf0e87875bc9cf01d.scn[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://assets/quaternius/wall/Wall_Plaster_Door_Flat.gltf.import[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/crate.glb-b29b3770d7810ddef78e387d527ce204.scn[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://assets/sculta/crate.glb.import[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://icon.svg.import[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://assets/characters/walk.bonemap.tres.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://scripts/main.gd.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://main.tscn.remap[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://icon.svg[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m

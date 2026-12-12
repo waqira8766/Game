@@ -1,0 +1,14 @@
+{
+  "stats": {
+    "gltf": 354,
+    "glb": 1449,
+    "image": 326,
+    "audio": 184
+  },
+  "textures_copied": 0,
+  "missing_references": {},
+  "missing_count": 0,
+  "errors": [],
+  "error_count": 0,
+  "fix_sample": []
+}
