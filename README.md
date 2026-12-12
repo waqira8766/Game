@@ -1,8 +1,14 @@
-# Astra Godot Environment
+# The Forgotten Oath
 
-CPU-only Godot 4 production environment prepared on Kaggle for the upcoming AAA-inspired medieval action game.
+Constantinople, May 1453. Leon's brother has sold the addresses of three safe houses. Before the last boat leaves, Leon must decide who gets a place on it.
 
-**Status:** READY with documented exceptions. **No game has been developed yet.** Docs, scripts, smoke-project source and validation evidence are pushed to [waqira8766/Game](https://github.com/waqira8766/Game).
+![The city at sunset](validation/oath/skyline.jpg)
+
+Open [projects/oath/project.godot](projects/oath/project.godot) in Godot 4.8 or follow [the Web build instructions](PAGES.md). All runtime art, music, animation and code are included. The large environment bootstrap is unnecessary for playing or building the game.
+
+[Controls and guide](GAME.md) · [Benchmark](BENCHMARK.md) · [Attribution](projects/oath/ATTRIBUTION.md) · [Pages](PAGES.md)
+
+## Astra environment reference
 
 Start with:
 
@@ -43,6 +49,6 @@ Key limitations (details in `VALIDATION.md`):
 - Native audio has no ALSA device; audio files load but were not audibly verified.
 - Software-rendered HTML5 runs at ~1 FPS for the 62 MB smoke build; this is not a GPU performance measurement.
 
-The workspace intentionally keeps third-party repositories and assets outside git. See `.gitignore`.
+The workspace intentionally keeps third-party checkouts, original asset packs, cache and exports outside Git. See `.gitignore`.
 
-**Git:** `main` is pushed to `https://github.com/waqira8766/Game.git`. Only docs, scripts, smoke-project source and small validation evidence are tracked (4.6 MB). The 5.3 GB of local tools, cloned repos, plugins, assets, caches and build output remain intentionally excluded by `.gitignore`; they are reproducible from `setup.sh` and the manifests.
+**Git:** `origin` points to `https://github.com/waqira8766/Game.git`. The [Pages workflow](https://github.com/waqira8766/Game/actions/workflows/oath-pages.yml) runs only on manual dispatch.

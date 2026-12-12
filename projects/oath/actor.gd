@@ -44,16 +44,22 @@ func setup(kind: String, variant: int = 0) -> void:
 		parts[["SimpleParted","Buns","Buzzed","Long"][style%4] if kind == "civilian" else "SimpleParted"] = _fabric("", ["442720", "682e19", "2b1711", "382120", "a36a38"][style%5])
 		if kind == "civilian" and style%6 == 2: parts.Beard = _fabric("", "54382c")
 	else:
-		var enemy := kind in ["guard","boss"]
+		var master := kind=="mentor" or (kind=="boss" and variant==21)
+		var enemy := kind in ["guard","boss"] and not master
 		parts.Ranger = _fabric("watch" if enemy else "night")
-		if enemy:
+		if master:
+			parts.Ranger = _fabric("watch","97aba9")
+			parts.Beard = _fabric("", "ece6ce")
+			parts.SimpleParted = _fabric("", "d5c9b4")
+			parts.Regent = _fabric("", "fdd695", 0.38)
+			parts.Crimson = _fabric("", "663b87")
+		elif enemy:
 			parts.Sentinel = _fabric("", "ffffff", 0.36)
 			if kind == "boss": parts.Regent = _fabric("", "ffffff", 0.42)
 		else:
 			parts.Hood = parts.Ranger
 			parts.Crimson = _fabric() if kind == "hero" else _fabric("", "efbb90")
 			parts.Streams = parts.Crimson
-			if kind == "mentor": parts.Beard = _fabric("", "e9d8b8")
 		if kind != "guard": parts.Coattails = _fabric()
 	if kind not in ["civilian", "brother"]: parts.Steel = _fabric("", "ffffff", 0.33)
 	for piece in rig.get_children():

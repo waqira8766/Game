@@ -341,16 +341,21 @@ func markers():
 	var p:Vector2=cam.unproject_position(point)
 	if cam.is_position_behind(point): p=Vector2(48 if p.x>c.x else w-48,c.y)
 	p=p.clamp(Vector2(50,149),Vector2(w-50,h-126))
-	diamond(p,20,DIM,true)
-	diamond(p,17,GOLD)
-	diamond(p,9,GOLD,true)
-	if dist>3: middle("%d m"%ceili(dist),p.x,p.y+35,19,PAPER,SANS,true)
+	if dist>4 or g.step().type not in ["boss","fight","rescue"]:
+		diamond(p,20,DIM,true)
+		diamond(p,17,GOLD)
+		diamond(p,9,GOLD,true)
+		if dist>3: middle("%d m"%ceili(dist),p.x,p.y+35,19,PAPER,SANS,true)
 	for a in g.watch.guards:
 		if not a.node.visible or a.hp<=0: continue
 		point=a.node.position+Vector3.UP*2.25
 		if cam.is_position_behind(point) or point.distance_to(g.hero.position)>16: continue
 		p=cam.unproject_position(point)
-		if a.meter>0 or a.objective:
+		if a.boss and dist<14:
+			middle("MASTER MARKOS" if a.variant else "CAPTAIN OF THE SCALES",c.x,100,17,PAPER,SANS,true)
+			draw_rect(Rect2(c.x-139,118,278,10),INK)
+			draw_rect(Rect2(c.x-137,120,274.0*a.hp/a.max,6),RED)
+		elif a.meter>0 or a.objective:
 			draw_rect(Rect2(p.x-31,p.y-4,62,8),INK)
 			draw_rect(Rect2(p.x-30,p.y-3,60.0*a.hp/a.max,6),RED)
 			if a.meter>0 and a.meter<1: draw_arc(p,20,-PI/2,-PI/2+TAU*a.meter,24,GOLD,4,true)

@@ -18,7 +18,7 @@ async function exercise(mobile) {
  page.on('requestfailed',r=>errors.push(`${r.failure()?.errorText} ${r.url()}`));
  page.on('console',m=>{logs.push(m.text()); if(m.type()==='error'||/SCRIPT ERROR|^ERROR:/.test(m.text())) errors.push(m.text())});
  const wait=async(fn,label)=>{
-   await page.waitForFunction(fn,null,{timeout:90000});
+   await page.waitForFunction(fn,null,{timeout:45000,polling:150});
    const state=await page.evaluate(()=>window.oath);
    steps.push({label,ms:Date.now()-start,state});
    console.log(id,label,JSON.stringify(state));
@@ -45,7 +45,7 @@ async function exercise(mobile) {
      const client=await page.context().newCDPSession(page);
      const touch=(type,coords)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:coords.map(([x,y],id)=>({x:x*ratio,y:y*ratio,id}))});
      await touch('touchStart',[[1134,646]]);
-     await touch('touchMove',[[1077,614]]);
+     await touch('touchMove',[[1144,691]]);
      await touch('touchEnd',[]);
      await wait('oath.layout===1','drag');
      await snap('layout');
@@ -64,7 +64,7 @@ async function exercise(mobile) {
      await touch('touchStart',[[190,580],[665,410]]);
      await touch('touchMove',[[189,495],[752,415]]);
      await wait('oath.z<40.95 && Math.abs(oath.yaw)>.08','simultaneous movement + look');
-     await touch('touchStart',[[189,495],[752,415],[1077,614]]);
+     await touch('touchStart',[[189,495],[752,415],[1144,691]]);
      await wait("oath.action.length>0",'third-finger attack');
      await touch('touchEnd',[]);
      await tap(1021,55);
@@ -80,10 +80,13 @@ async function exercise(mobile) {
      await wait('oath.line===1','next');
      await key('Escape');
      await mode('play');
+     await key('Space');
+     await wait('oath.y>7.12 && oath.anim==="jump"','jump');
+     await wait('oath.y===7 && oath.anim==="idle"','land');
+     await snap('play');
      await page.keyboard.down('w');
      await wait('oath.z<40.4','move');
      await page.keyboard.up('w');
-     await snap('play');
      await key('i');
      await mode('inventory');
      await key('Escape');
@@ -93,13 +96,11 @@ async function exercise(mobile) {
      await snap('map');
      await key('Escape');
      await mode('play');
-     await key('Space');
-     await wait('oath.y>7.12','jump');
      await key('p');
      await mode('pause');
    }
    assert.deepEqual(errors,[]);
- }catch(e){console.error(id,e,logs.slice(-20)); await snap('failure').catch(()=>{});process.exitCode=1;errors.push(String(e))}
+ }catch(e){console.error(id,e,logs.slice(-20),await page.evaluate(()=>window.oath).catch(()=>null)); await snap('failure').catch(()=>{});process.exitCode=1;errors.push(String(e))}
  finally{
    fs.writeFileSync(out+id+'.json',JSON.stringify({id,width,height,wasm,steps,errors,logs:logs.slice(-60)},null,2));
    await page.close();

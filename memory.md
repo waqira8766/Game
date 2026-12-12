@@ -15,6 +15,10 @@ Added terrace gardens, roof lanes, cloth pennants, smoke, birds and time-of-nigh
 
 ---
 
+### Production checkpoint 3
+
+Browser desktop and three-contact tablet emulation passed. Per-touch camera deltas replaced browser-relative values. Native-only occlusion avoids an unsupported Web feature. Revised Markos' appearance and dialogue framing, added boss health feedback and checked the staged Git tree via an isolated clean export. Continuous route: 237.03 simulated seconds; final GUT suite passed. The user authorized the game push and Pages publication. Pages configured for GitHub Actions. See `BENCHMARK.md` and `PAGES.md`.
+
 ## 1. Machine
 
 | Item | Value |

@@ -229,6 +229,7 @@ func _house(center: Vector3,h: float) -> void:
 			_pot(Vector3(-5.1,0,.63))
 	_flush(masonry,"Insula")
 	_flush(carving,"Carved",37)
+	if OS.has_feature("web"): return
 	var occ := OccluderInstance3D.new()
 	var bounds := BoxOccluder3D.new()
 	bounds.size = Vector3(17.94,h-.05,17.94)

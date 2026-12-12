@@ -59,6 +59,13 @@ def stage(project, web, names):
         new.mkdir()
         for name in names:
             shutil.copyfile(web / name, new / name)
+        if (project / "ATTRIBUTION.md").is_file():
+            documents = [project / "ATTRIBUTION.md", *sorted(project.glob("*/CREDITS.md")),
+                         *sorted((project / "ui").glob("*.txt"))]
+            (new / "licenses.txt").write_text("\n\n".join(
+                f"=== {p.relative_to(project)} ===\n{p.read_text(encoding='utf-8')}" for p in documents
+            ), encoding="utf-8")
+            names.add("licenses.txt")
         if site.exists():
             site.rename(Path(tmp) / "previous")
         new.rename(site)

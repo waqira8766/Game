@@ -49,7 +49,7 @@ func seed_city():
 			crowd.append({"node":a,"home":q,"path":d*6,"wait":float(i%4),"reverse":false,"fear":0.0,"chat":i%5})
 
 func spawn(p:Vector3,path:Vector3,boss:bool,objective:bool) -> Dictionary:
-	var node=g.actor("boss" if boss else "guard",p,guards.size())
+	var node=g.actor("boss" if boss else "guard",p,g.index if boss else guards.size())
 	var hp=8 if boss else 3
 	var a={"node":node,"home":p,"path":path,"reverse":false,"hp":hp,"max":hp,
 		"boss":boss,"objective":objective,"zone":g.region(p),"state":"patrol",

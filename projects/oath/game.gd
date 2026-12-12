@@ -47,6 +47,8 @@ var context=""
 var region_time=0.0
 var cinematic_pos=START
 var cinematic_focus=START
+var cinematic_partner
+var camera_side=1.0
 var read_secret=-1
 var ticks=0.0
 var qa=false
@@ -59,7 +61,7 @@ func _ready():
 		prefs_path="user://qa.prefs"
 	if OS.has_feature("web"):
 		debug_web=JavaScriptBridge.eval("location.search.includes('benchmark')",true)
-		if JavaScriptBridge.eval("navigator.maxTouchPoints>0",true): config.quality=0
+		config.quality=0
 	config.merge(read_file(prefs_path),true)
 	saved=not read_file(save_path).is_empty()
 	story=load("res://story.gd").new()
@@ -285,8 +287,31 @@ func dialogue(lines:Array,kind:String):
 	scene_kind=kind
 	cinematic_pos=hero.position
 	cinematic_focus=hero.position
+	cinematic_partner=null
 	if kind=="step" and hero.position.distance_to(step().pos)<5:
 		cinematic_focus=step().pos
+		if step().type in ["talk","rescue"]:
+			cinematic_partner=target
+		elif step().type=="boss" and not watch.mission.is_empty():
+			cinematic_partner=watch.mission[0].node
+			cinematic_focus=cinematic_partner.position
+		if cinematic_partner:
+			var delta:Vector3=cinematic_focus-cinematic_pos
+			if delta.length()<1.55:
+				var offset=motion.facing if delta.length()<0.1 else delta.normalized()
+				var q=motion.bounds(cinematic_focus-offset*1.86)
+				if not motion.solid(q) and absf(motion.height(q)-q.y)<0.2:
+					cinematic_pos=q
+					hero.position=q
+					delta=cinematic_focus-q
+			var dir=Vector3(delta.x,0,delta.z).normalized()
+			motion.facing=dir
+			hero.rotation.y=atan2(-dir.x,-dir.z)
+			cinematic_partner.rotation.y=atan2(dir.x,dir.z)
+			var check=cinematic_pos.lerp(cinematic_focus,0.5)+dir.rotated(Vector3.UP,PI/2)*3
+			camera_side=-1.0 if motion.solid(check) else 1.0
+	motion.vel=Vector3.ZERO
+	watch.lock=0
 	motion.hidden=false
 	screen("dialogue")
 	if messages.is_empty(): advance()
@@ -466,7 +491,7 @@ func _process(dt):
 	ui.queue_redraw()
 	if debug_web:
 		var state={"mode":mode,"scene":scene_kind,"index":index,"fps":Engine.get_frames_per_second(),"yaw":yaw,"device":ui.device,"scale":config.size,"layout":config.buttons.size(),"focus":ui.focus,"line":cursor}
-		if hero: state.merge({"x":hero.position.x,"y":hero.position.y,"z":hero.position.z,"action":watch.pose,"motion":motion.motion,"hp":data.hp})
+		if hero: state.merge({"x":hero.position.x,"y":hero.position.y,"z":hero.position.z,"action":watch.pose,"motion":motion.motion,"hp":data.hp,"stick":ui.axis.length(),"looking":ui.looking,"deviceClock":ticks,"anim":hero.state,"animPos":hero.player.current_animation_position})
 		JavaScriptBridge.eval("window.oath="+JSON.stringify(state),true)
 
 # Shoulder orbit adapted from Hasan Eyildirim's MIT controller; geometry is
@@ -487,11 +512,23 @@ func orbit(dt:float):
 		else:
 			focus=cinematic_pos.lerp(cinematic_focus,0.35 if cursor%2==0 else 0.68)+Vector3.UP*1.32
 			var delta:Vector3=cinematic_focus-cinematic_pos
-			angle=(atan2(delta.x,delta.z) if delta.length()>0.5 else yaw)+1.2+0.8*(cursor%2)+t*0.28
+			var speaker=line()[0]=="Leon"
+			if is_instance_valid(cinematic_partner):
+				var mid=cinematic_pos.lerp(cinematic_focus,0.5)
+				var speaker_pos=cinematic_pos if speaker else cinematic_focus
+				var close=cursor>0 and cursor%3!=0
+				focus=mid.lerp(speaker_pos,0.79 if close else 0.08)+Vector3.UP*(1.55 if close else 1.27)
+				angle=atan2(delta.x,delta.z)+camera_side*((0.83 if speaker else 2.32) if close else 1.53)+t*0.09
+				dist=(2.18 if close else 3.8)-0.25*t
+				cinematic_partner.act("dead" if step().type=="boss" else ("idle" if speaker else "talk"))
+			else:
+				angle=(atan2(delta.x,delta.z) if delta.length()>0.5 else yaw)+1.2+0.8*(cursor%2)+t*0.28
+				dist=3.45-0.8*t
 			tilt=0.08+0.06*t
-			dist=3.45-0.8*t
 			fov=49
-		if target and step().type in ["talk","rescue"]: target.act("talk" if line()[0]!="Leon" else "idle")
+			if step().type=="boss" and is_instance_valid(cinematic_partner):
+				focus.y-=0.74
+				tilt=0.45
 	elif motion.motion=="dive":
 		angle+=motion.elapsed*0.85
 		tilt=0.78

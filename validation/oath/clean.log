@@ -1,0 +1,7 @@
+Source tree: 550be96c80505442812d97daddf8c75e5caf652c
+['--import'] rc 0
+['--quit-after', '20'] rc 0
+['--export-release', 'Web', 'build/web/index.html'] rc 0
+Validated 9 files, 49.19 MiB in /tmp/tmp_i75hns7/projects/oath/build/web
+Staged /tmp/tmp_i75hns7/projects/oath/.godot/oath-pages
+Clean rebuild and archive verification passed

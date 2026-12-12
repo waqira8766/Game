@@ -12,6 +12,7 @@ var origin=Vector2.ZERO
 var axis=Vector2.ZERO
 var moving=-1
 var looking=-1
+var look_start=Vector2.ZERO
 var dragged=""
 var buttons={}
 var mouse_look=false
@@ -119,13 +120,17 @@ func pointer(id:int,p:Vector2,down:bool):
 	if p.x<w*0.46 and moving==-1:
 		origin=p
 		moving=id
-	elif looking==-1: looking=id
+	elif looking==-1:
+		looking=id
+		look_start=p
 
-func drag(id:int,p:Vector2,delta:Vector2):
+func drag(id:int,p:Vector2,_delta:Vector2):
 	if g.mode=="layout" and dragged!="" and captures.get(id)==dragged:
 		g.config.buttons[dragged]=p.clamp(Vector2(64,130),Vector2(w-64,h-64))/Vector2(w,h)
 	elif id>=0 and id==moving: axis=((p-origin)/80.0).limit_length(1)
-	elif id>=0 and id==looking: rotate_camera(delta)
+	elif id>=0 and id==looking:
+		rotate_camera(p-look_start)
+		look_start=p
 
 func context_action(id:String):
 	if id=="attack" and not g.watch.nearest(2.85,true).is_empty(): return "silent"

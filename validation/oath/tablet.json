@@ -1,0 +1,363 @@
+{
+  "id": "tablet",
+  "width": 1024,
+  "height": 640,
+  "wasm": "application/wasm",
+  "steps": [
+    {
+      "label": "main",
+      "ms": 3332,
+      "state": {
+        "device": "touch",
+        "focus": 0,
+        "fps": 1,
+        "index": 0,
+        "layout": 0,
+        "line": 0,
+        "mode": "main",
+        "scale": 1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "label": "settings",
+      "ms": 5705,
+      "state": {
+        "device": "touch",
+        "focus": 0,
+        "fps": 5,
+        "index": 0,
+        "layout": 0,
+        "line": 0,
+        "mode": "settings",
+        "scale": 1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "label": "resize",
+      "ms": 6431,
+      "state": {
+        "device": "touch",
+        "focus": 5,
+        "fps": 9,
+        "index": 0,
+        "layout": 0,
+        "line": 0,
+        "mode": "settings",
+        "scale": 1.1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "label": "layout",
+      "ms": 7240,
+      "state": {
+        "device": "touch",
+        "focus": 0,
+        "fps": 7,
+        "index": 0,
+        "layout": 0,
+        "line": 0,
+        "mode": "layout",
+        "scale": 1.1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "label": "drag",
+      "ms": 8559,
+      "state": {
+        "device": "touch",
+        "focus": 0,
+        "fps": 8,
+        "index": 0,
+        "layout": 1,
+        "line": 0,
+        "mode": "layout",
+        "scale": 1.1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "label": "settings",
+      "ms": 11535,
+      "state": {
+        "device": "touch",
+        "focus": 0,
+        "fps": 8,
+        "index": 0,
+        "layout": 1,
+        "line": 0,
+        "mode": "settings",
+        "scale": 1.1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "label": "main",
+      "ms": 12088,
+      "state": {
+        "device": "touch",
+        "focus": 0,
+        "fps": 10,
+        "index": 0,
+        "layout": 1,
+        "line": 0,
+        "mode": "main",
+        "scale": 1.1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "label": "dialogue",
+      "ms": 18628,
+      "state": {
+        "action": "",
+        "anim": "idle",
+        "animPos": 0.253266666666666,
+        "device": "touch",
+        "deviceClock": 0,
+        "focus": 0,
+        "fps": 1,
+        "hp": 6,
+        "index": 0,
+        "layout": 1,
+        "line": 0,
+        "looking": -1,
+        "mode": "dialogue",
+        "motion": "",
+        "scale": 1.1,
+        "scene": "intro",
+        "stick": 0,
+        "x": 0,
+        "y": 7,
+        "yaw": 0,
+        "z": 41
+      }
+    },
+    {
+      "label": "next",
+      "ms": 18907,
+      "state": {
+        "action": "",
+        "anim": "talk",
+        "animPos": 0.0438333333333333,
+        "device": "touch",
+        "deviceClock": 0,
+        "focus": 0,
+        "fps": 1,
+        "hp": 6,
+        "index": 0,
+        "layout": 1,
+        "line": 1,
+        "looking": -1,
+        "mode": "dialogue",
+        "motion": "",
+        "scale": 1.1,
+        "scene": "intro",
+        "stick": 0,
+        "x": 0,
+        "y": 7,
+        "yaw": 0,
+        "z": 41
+      }
+    },
+    {
+      "label": "play",
+      "ms": 23613,
+      "state": {
+        "action": "",
+        "anim": "idle",
+        "animPos": 0.111666666666667,
+        "device": "touch",
+        "deviceClock": 0.266666666666667,
+        "focus": 0,
+        "fps": 7,
+        "hp": 6,
+        "index": 0,
+        "layout": 1,
+        "line": 6,
+        "looking": -1,
+        "mode": "play",
+        "motion": "",
+        "scale": 1.1,
+        "scene": "intro",
+        "stick": 0,
+        "x": 0,
+        "y": 7,
+        "yaw": 0,
+        "z": 41
+      }
+    },
+    {
+      "label": "standing",
+      "ms": 28240,
+      "state": {
+        "action": "",
+        "anim": "idle",
+        "animPos": 0.495,
+        "device": "touch",
+        "deviceClock": 0.666666666666667,
+        "focus": 0,
+        "fps": 1,
+        "hp": 6,
+        "index": 0,
+        "layout": 1,
+        "line": 6,
+        "looking": -1,
+        "mode": "play",
+        "motion": "",
+        "scale": 1.1,
+        "scene": "intro",
+        "stick": 0,
+        "x": 0,
+        "y": 7,
+        "yaw": 0,
+        "z": 41
+      }
+    },
+    {
+      "label": "simultaneous movement + look",
+      "ms": 63745,
+      "state": {
+        "action": "",
+        "anim": "walk",
+        "animPos": 0.241500002145767,
+        "device": "touch",
+        "deviceClock": 3.31666666666666,
+        "focus": 0,
+        "fps": 1,
+        "hp": 6,
+        "index": 0,
+        "layout": 1,
+        "line": 6,
+        "looking": 1,
+        "mode": "play",
+        "motion": "",
+        "scale": 1.1,
+        "scene": "intro",
+        "stick": 1,
+        "x": 0.633273243904114,
+        "y": 7,
+        "yaw": -0.391499725341797,
+        "z": 39.5683288574219
+      }
+    },
+    {
+      "label": "third-finger attack",
+      "ms": 69012,
+      "state": {
+        "action": "left",
+        "anim": "fall",
+        "animPos": 0.485100000000001,
+        "device": "touch",
+        "deviceClock": 4.08333333333332,
+        "focus": 0,
+        "fps": 2,
+        "hp": 6,
+        "index": 0,
+        "layout": 1,
+        "line": 6,
+        "looking": 1,
+        "mode": "play",
+        "motion": "",
+        "scale": 1.1,
+        "scene": "intro",
+        "stick": 1,
+        "x": 1.50235724449158,
+        "y": 2.34166741371155,
+        "yaw": -0.391499725341797,
+        "z": 37.2149810791016
+      }
+    },
+    {
+      "label": "pause",
+      "ms": 83733,
+      "state": {
+        "action": "left",
+        "anim": "roll",
+        "animPos": 1.46666669845581,
+        "device": "touch",
+        "deviceClock": 4.61666666666666,
+        "focus": 0,
+        "fps": 1,
+        "hp": 6,
+        "index": 0,
+        "layout": 1,
+        "line": 6,
+        "looking": -1,
+        "mode": "pause",
+        "motion": "",
+        "scale": 1.1,
+        "scene": "intro",
+        "stick": 0,
+        "x": 2.10924458503723,
+        "y": 0,
+        "yaw": -0.391499725341797,
+        "z": 35.8346405029297
+      }
+    },
+    {
+      "label": "prefs reload",
+      "ms": 100596,
+      "state": {
+        "device": "touch",
+        "focus": 0,
+        "fps": 1,
+        "index": 0,
+        "layout": 1,
+        "line": 0,
+        "mode": "main",
+        "scale": 1.1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "label": "play",
+      "ms": 104844,
+      "state": {
+        "action": "",
+        "anim": "idle",
+        "animPos": 0.263366666666667,
+        "device": "touch",
+        "deviceClock": 0.4,
+        "focus": 0,
+        "fps": 1,
+        "hp": 6,
+        "index": 0,
+        "layout": 1,
+        "line": 0,
+        "looking": -1,
+        "mode": "play",
+        "motion": "",
+        "scale": 1.1,
+        "scene": "",
+        "stick": 0,
+        "x": 0,
+        "y": 7,
+        "yaw": 0,
+        "z": 41
+      }
+    }
+  ],
+  "errors": [],
+  "logs": [
+    "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+    "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "Build configuration: Emscripten 6.0.12, single-threaded, no GDExtension support.",
+    "OATH_READY",
+    "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+    "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "Build configuration: Emscripten 6.0.12, single-threaded, no GDExtension support.",
+    "OATH_READY"
+  ]
+}

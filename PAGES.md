@@ -21,7 +21,8 @@ and single-threaded Web avoid cross-origin isolation headers on Pages.
 With no flags the script validates `build/web` only. It checks the loader,
 worklets, PCK/WASM headers, sizes and relative shell references. `--stage`
 replaces the generated `projects/oath/.godot/oath-pages/` directory with just
-the Web files, byte-for-byte. Godot fills `shell.html` during export. `--serve`
+the Web files, byte-for-byte, plus `licenses.txt` assembled from the game's
+attribution and license files. Godot fills `shell.html` during export. `--serve`
 alone previews the validated export directly.
 
 **Editor:** Enable **Oath Pages** in Project Settings → Plugins. After exporting
