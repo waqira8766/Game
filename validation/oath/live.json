@@ -1,0 +1,99 @@
+{
+  "url": "https://waqira8766.github.io/Game/",
+  "requests": [
+    [
+      "https://waqira8766.github.io/Game/?benchmark",
+      200,
+      "text/html; charset=utf-8"
+    ],
+    [
+      "https://waqira8766.github.io/Game/index.js",
+      200,
+      "application/javascript; charset=utf-8"
+    ],
+    [
+      "https://waqira8766.github.io/Game/index.pck",
+      200,
+      "application/octet-stream"
+    ],
+    [
+      "https://waqira8766.github.io/Game/index.wasm",
+      200,
+      "application/wasm"
+    ]
+  ],
+  "errors": [],
+  "timings": [
+    {
+      "mode": "main",
+      "ms": 4247,
+      "state": {
+        "device": "touch",
+        "focus": 0,
+        "fps": 1,
+        "index": 0,
+        "layout": 0,
+        "line": 0,
+        "mode": "main",
+        "scale": 1,
+        "scene": "",
+        "yaw": 0
+      }
+    },
+    {
+      "mode": "dialogue",
+      "ms": 13059,
+      "state": {
+        "action": "",
+        "anim": "idle",
+        "animPos": 0.266133333333334,
+        "device": "touch",
+        "deviceClock": 0,
+        "focus": 0,
+        "fps": 1,
+        "hp": 6,
+        "index": 0,
+        "layout": 0,
+        "line": 0,
+        "looking": -1,
+        "mode": "dialogue",
+        "motion": "",
+        "scale": 1,
+        "scene": "intro",
+        "stick": 0,
+        "x": 0,
+        "y": 7,
+        "yaw": 0,
+        "z": 41
+      }
+    },
+    {
+      "mode": "play",
+      "ms": 13380,
+      "state": {
+        "action": "",
+        "anim": "idle",
+        "animPos": 0.683333333333333,
+        "device": "touch",
+        "deviceClock": 0.233333333333333,
+        "focus": 0,
+        "fps": 5,
+        "hp": 6,
+        "index": 0,
+        "layout": 0,
+        "line": 6,
+        "looking": -1,
+        "mode": "play",
+        "motion": "",
+        "scale": 1,
+        "scene": "intro",
+        "stick": 0,
+        "x": 0,
+        "y": 7,
+        "yaw": 0,
+        "z": 41
+      }
+    }
+  ],
+  "pass": true
+}

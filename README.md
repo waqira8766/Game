@@ -1,5 +1,7 @@
 # The Forgotten Oath
 
+**[Play in your browser](https://waqira8766.github.io/Game/)** · Landscape, WebGL 2
+
 Constantinople, May 1453. Leon's brother has sold the addresses of three safe houses. Before the last boat leaves, Leon must decide who gets a place on it.
 
 ![The city at sunset](validation/oath/skyline.jpg)

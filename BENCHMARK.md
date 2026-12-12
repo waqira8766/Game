@@ -4,6 +4,8 @@
 
 ## What ran
 
+[Live deployment](https://waqira8766.github.io/Game/) at `b6da088`: [GitHub Actions](https://github.com/waqira8766/Game/actions/runs/48937187440) build 19 s, deploy 10 s. Chromium mobile emulation at 896×504 loaded the public site, tapped New game, skipped the prologue and rendered the rooftop. HTML, JS, PCK and WASM all returned 200, WASM MIME correct, no recorded errors. See `live.json` and `live.jpg`.
+
 | Test | Result | Evidence |
 |---|---|---|
 | Isolated import, boot and game regressions | 11/11 GUT tests, 2,279 assertions, zero engine/script error lines | `logic.log`, `logic.md` |
