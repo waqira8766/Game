@@ -3,7 +3,7 @@
 import json, os, re, hashlib
 from pathlib import Path
 
-ROOT = Path("/kaggle/working/astra-env/skills")
+ROOT = Path(os.environ.get("ASTRA_ENV", "/kaggle/working/astra-env")) / "skills"
 REPOS = {
     "awesome-gamedev-agent-skills": {"license": "Apache-2.0", "focus": "79 cross-engine game-dev skills + router"},
     "godot-ai-skills": {"license": "MIT", "focus": "Godot 4.6 game production skills"},
