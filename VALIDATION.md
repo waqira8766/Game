@@ -133,6 +133,20 @@ Result: `terrain` 9,216 verts / 18,050 tris, relief 94.19 m, max slope 61.87°; 
 
 For Godot, a second export used `target("godot4")` and imported cleanly (1 mesh).
 
+Additional RootCause workflows verified:
+
+```bash
+rootcause init-kit godot4 --out-dir rootcause-kit
+# -> addons/rootcause/{plugin.cfg, rootcause_world_importer.gd,
+#    godot4_impostor.gdshader, godot4_sky.gdshader,
+#    smart_impostor_rt.rchit.glsl, README.md}
+
+rootcause generate scots_pine --out-dir /tmp/rc-tree
+# -> scots_pine.glb 2.0 MB, scots_pine_quad.png 531 KB, scots_pine_rig.json 143 KB
+```
+
+The generated Godot importer kit is at `projects/rootcause-kit/`; it was generated, not integrated into the smoke scene.
+
 ### 2.6 Sculta WASM / npm
 
 ```bash

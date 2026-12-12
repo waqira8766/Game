@@ -122,7 +122,7 @@ All of the following actually ran; evidence is in `logs/` and `VALIDATION.md`:
 2. Hullyeah welded/conditioned it, generated 3 convex hulls and a Godot `.tscn` in **1.8 ms**.
 3. BoneDry generated a 15-joint skinned biped + 16-frame walk clip, exported Godot GLB.
 4. Jolteon CPU-rendered the crate and hero (`strict=PASS`).
-5. RootCause generated an 18,050-tri terrain + 600-instance forest and exported GLB.
+5. RootCause generated an 18,050-tri terrain + 600-instance forest and exported GLB; `init-kit godot4` and `generate scots_pine` also ran.
 6. glTF Transform optimized a 142.9 KB animated GLB to 37.2 KB; gltfpack produced a 3.1 KB meshopt-compressed GLB.
 7. Godot imported Sculta, Hullyeah, BoneDry, RootCause, Poly Haven, Kenney and Jolteon outputs in one project: 17 meshes, 1 skinned mesh, 1 animation clip.
 8. A Godot 4.8 **Compatibility** HTML5 build (62 MB) ran in Chromium/SwiftShader with zero page errors, a visible scene, walking, and interaction.
