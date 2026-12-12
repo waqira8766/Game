@@ -335,6 +335,7 @@ Quaternius itch downloads were rate-limited (HTTP 429) at one point; retrying wi
 8. **LimboAI editor GUI** was not validated; only headless runtime/export.
 9. **Godot 4.8 is two days old**; several plugins officially target 4.6/4.7. All five passed the tests above, but pin versions in the game project.
 10. **No actual game** has been developed, by instruction.
+11. **`setup.sh` was syntax-checked but not run end-to-end from a clean disk.** It mirrors the commands actually executed and is idempotent by design, but a first clean-room run should be supervised (it re-downloads ~2.6 GB of engines/templates and may hit itch.io rate limits).
 
 ---
 

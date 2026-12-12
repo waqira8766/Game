@@ -171,6 +171,7 @@ Start the actual game in a **new** project directory under `projects/`; keep the
 - Quaternius downloads go through itch.io and are rate-limited (HTTP 429). Add delays; core packs are already downloaded.
 - Google Drive folders for the older Quaternius packs (Knight, Dungeon, RPG Characters, separate Modular Weapons) returned Drive quota/permission errors. Core weapons/characters are covered by the packs already present.
 - Native audio has no ALSA device; `AudioStreamPlayer` load is verified but audible output is not. Browser audio may require a user gesture (autoplay policy).
+- `setup.sh` is syntax-checked and mirrors the executed steps, but it was not run end-to-end from a clean disk; supervise the first run.
 
 ---
 
