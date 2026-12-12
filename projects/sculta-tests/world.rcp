@@ -1,0 +1,3 @@
+seed(42)
+terrain = uplift_ridge(size=96, cell_m=8.0, peak_m=180.0, azimuth=28.0, seed=42)
+forest = ecosystem(terrain=terrain, biome="temperate", years=60, density=0.6)

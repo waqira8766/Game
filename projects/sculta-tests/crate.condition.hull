@@ -1,0 +1,8 @@
+in = load("crate.glb")
+  | weld(eps=1e-5, preserve_parts=true)
+  | fix_normals()
+  | decimate(tris=1200)
+  | decompose(max_hulls=4, per_part=true)
+  | physics()
+  | assert watertight
+  | assert hulls <= 8

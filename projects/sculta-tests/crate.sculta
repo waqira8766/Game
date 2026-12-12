@@ -1,0 +1,7 @@
+crate = box(1.2, 1.2, 1.2, z0=0)
+  | bevel(vertical, 0.03, segs=2)
+  | mat("oak", color=(0.42, 0.27, 0.14), roughness=0.8)
+band1 = box(1.26, 1.26, 0.10, z0=0.12)
+  | mat("iron", color=(0.18, 0.18, 0.20), metallic=0.85, roughness=0.35)
+band2 = box(1.26, 1.26, 0.10, z0=0.98)
+  | mat("iron", color=(0.18, 0.18, 0.20), metallic=0.85, roughness=0.35)

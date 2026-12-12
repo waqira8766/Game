@@ -1,0 +1,52 @@
+# Third-party checkouts and large local payloads (not part of the docs repo)
+tools/
+repos/
+plugins/
+skills/*/
+!skills/build_index.py
+!skills/skill_search.py
+!skills/skills_index.json
+!skills/skills_index.tsv
+assets/
+cache/
+logs/
+
+# Godot generated state
+.godot/
+**/.godot/
+projects/*/build/
+**/build/web/
+projects/*/assets/
+projects/*/addons/
+projects/**/*.glb
+*.import
+!projects/**/icon.svg.import
+
+# Python / Node caches
+__pycache__/
+*.pyc
+node_modules/
+.pytest_cache/
+
+# Secrets and local config
+.env
+.env.*
+*.key
+*.pem
+secrets/
+*.token
+
+# Archives and large media accidentally left loose
+*.zip
+*.tpz
+*.7z
+*.rar
+*.tar.gz
+*.wasm
+*.pck
+*.hdr
+*.exr
+
+# OS noise
+.DS_Store
+Thumbs.db

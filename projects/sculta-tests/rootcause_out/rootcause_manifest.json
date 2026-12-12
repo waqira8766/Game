@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "seed": 42,
+  "target": "three_js",
+  "assets": [
+    "terrain.glb",
+    "terrain_quad.png",
+    "forest.glb",
+    "forest_quad.png"
+  ]
+}
