@@ -27,6 +27,8 @@ progress::-webkit-progress-bar{background:#45606b}progress::-webkit-progress-val
 <script src="$GODOT_URL"></script>
 <script>
 const config=$GODOT_CONFIG;
+window.oathRead=k=>{try{return localStorage.getItem('forgotten-oath:'+k)}catch{return null}};
+window.oathWrite=(k,v)=>{try{localStorage.setItem('forgotten-oath:'+k,v);return true}catch{return false}};
 const progress=document.querySelector('progress'), notice=document.querySelector('#notice');
 const fail=e=>{notice.textContent=String(e); console.error(e)};
 window.oathFullscreen=async()=>{

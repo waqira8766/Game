@@ -1,0 +1,68 @@
+UI: interface.gd
+f427d32b93577f03e8e9ce3a0d03070bcc96deb730d33f62a98dfe8fb74f9338 game
+138eae971903238136510072043e6f162e4da1d93ba990baac927d9393f3d1cd story
+bd01eedb34a66f810ac117aea519f346d15cdb1c3573211460bf0cea584dbedd traverse
+9058a77aec19d68f8b8c9da5781362f5c05ccffcfc8e17b69b369cc72a1a904a watch
+0564afdcec728e3b9f3b599258a93594c0ab0a3eb442c50838a8833f7a225bf5 interface
+eaea4cfdd98a6b5c8df6dbc8bd7de8ef462acf63eec14c39dc880e59e318ceed inputs
+a0946f2d622a3e7ce40776f5ac48a20180f1d8c90ecdcd12178311962bba570a sound
+90811fa9d759aa6a638f88900d6b2daafce2919a0da8737365f43f8c03cff474 test/run
+0063d7050eda5d212223c5f693a67fc11ebb525a85b5e1f9cafac94d6e312966 test/test_logic
+$ godot --headless --path /tmp/opencode/oath-tests/tmpa0nblizy/oath --import --quiet -- --qa
+
+exit=0 error_lines=0
+$ godot --headless --path /tmp/opencode/oath-tests/tmpa0nblizy/oath --quit-after 1200 -s res://test/run.gd -- --qa
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OATH_READY
+OATH_SMOKE_DONE
+---  GUT  ---
+[INFO]:  using [/tmp/opencode/oath-tests/tmpa0nblizy/.local/share/godot/app_userdata/The Forgotten Oath] for temporary output.
+Godot version:  4.8.0
+GUT version:  9.7.1
+
+
+res://test/test_logic.gd
+OATH_READY
+* test_jump_roll_vault_and_climb
+* test_roof_gap_grab_pull_up_and_drop
+* test_lure_detection_blend_escape_and_silent_strike
+* test_shop_inventory_pause_save_death_retry
+* test_distant_hay_shelter
+Distant hay, combat timer before/after 10 s: 3.96666666666667 / -0.01666666666666
+Re-enter active radius while hidden: state=patrol, alert=0.0
+* test_boundaries_and_camera_two_minutes
+* test_listed_names_overrides_all_fragments
+Route: 24 steps, { "warning": 1, "witness": 0, "gate": 0 }, fragments=8, ending=Three Fares
+* test_quiet_four_fragments
+Route: 24 steps, { "warning": 0, "witness": 1, "gate": 1 }, fragments=4, ending=The Return Tide
+* test_ward_without_fragments
+Route: 24 steps, { "warning": 1, "witness": 1, "gate": 1 }, fragments=0, ending=The Long Rope
+* test_five_fragment_threshold
+Route: 24 steps, { "warning": 0, "witness": 0, "gate": 1 }, fragments=5, ending=The Lower Landing
+* test_all_fragments
+Route: 24 steps, { "warning": 1, "witness": 0, "gate": 1 }, fragments=8, ending=The Lower Landing
+OATH_LOGIC_DONE play seconds: 267.22
+11/11 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+Totals
+------
+Scripts               1
+Tests                11
+Passing Tests        11
+Asserts            2279
+Time              11.929s
+
+
+---- All tests passed! ----
+GUT 0.0.0:  https://github.com/bitwes/Gut/releases/tag/v0.0.0 is now available!
+
+
+exit=0 error_lines=0

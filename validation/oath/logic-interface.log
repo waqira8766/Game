@@ -1,0 +1,34 @@
+UI: interface.gd
+3e81574cb833b0b16975a148f6bb24851ac73473b7435ece142c3d941e0a58e0 game
+138eae971903238136510072043e6f162e4da1d93ba990baac927d9393f3d1cd story
+8847f2008216f1f81b5e6f3345fb6f8476f036c9da49bb98b63e3a934cc1576e traverse
+e8b1f5dc436ce88bf42136ba857d053c3ad8073ed902c8d288e7a91ef5f94599 watch
+e03d254017d96b0ff2c74c8e258933806214fb712cd963350745bfcf4dda1249 interface
+a86b09e638d385a62463197c8210d77500fd5c880afe39de7438bde8cd7cf637 test/test_logic
+$ godot --headless --path /tmp/opencode/oath-tests/tmpl3qhmlta/oath --import --quiet -- --qa
+
+exit=0 error_lines=0
+$ godot --headless --path /tmp/opencode/oath-tests/tmpl3qhmlta/oath --quit-after 1200 -s res://test/run.gd -- --qa
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Too many arguments for "wrap()" call. Expected at most 3 but received 5.
+          at: GDScript::reload (res://interface.gd:191)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://game.gd:67)
+              [1] start (res://test/run.gd:12)
+SCRIPT ERROR: Parse Error: Too many arguments for "wrap()" call. Expected at most 3 but received 5.
+          at: GDScript::reload (res://interface.gd:218)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://game.gd:67)
+              [1] start (res://test/run.gd:12)
+SCRIPT ERROR: Parse Error: Too many arguments for "wrap()" call. Expected at most 3 but received 5.
+          at: GDScript::reload (res://interface.gd:250)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://game.gd:67)
+              [1] start (res://test/run.gd:12)
+SCRIPT ERROR: Parse Error: Too many arguments for "wrap()" call. Expected at most 3 but received 5.
+          at: GDScript::reload (res://interface.gd:302)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://game.gd:67)
+              [1] start (res://test/run.gd:12)
+ERROR: Failed to load script "res://interface.gd" with error "Parse error".

@@ -11,6 +11,7 @@ var config={"preset":0,"size":1.0,"alpha":0.76,"sensitivity":1.0,"deadzone":0.13
 var data:Dictionary={}
 var story
 var city
+var siege
 var props
 var hero
 var camera=Camera3D.new()
@@ -103,7 +104,7 @@ func lighting():
 	add_child(sun)
 	sun.rotation_degrees=Vector3(-32,145,0)
 	sun.light_color=Color("ffdbab")
-	sun.light_energy=1.36
+	sun.light_energy=1.07
 	sun.directional_shadow_max_distance=36
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.shadow_bias=0.07
@@ -128,17 +129,26 @@ func build():
 	city=load("res://city.gd").new()
 	add_child(city)
 	city.build()
+	siege=preload("res://siege.gd").new()
+	city.add_child(siege)
 	props=load("res://props.gd").new()
 	add_child(props)
 	props.build()
 	for s in story.steps:
 		if s.type=="hide" and not s.pos in hay: hay.append(s.pos)
-	for pair in [["door",DOORS],["shop",SHOPS],["hay",hay],["vault",CRATES]]:
+	for p in DOORS:
+		props.make("door",p+(Vector3.BACK*1.41 if region(p)!=0 else Vector3.RIGHT*2.53))
+	for pair in [["shop",SHOPS],["hay",hay],["vault",CRATES]]:
 		for p in pair[1]: props.make(pair[0],p)
 	hero=actor("hero",START)
 	for i in story.secrets.size(): secrets[i]=props.make("secret",story.secrets[i].pos)
 
 func read_file(path:String) -> Dictionary:
+	if OS.has_feature("web"):
+		var saved_text=JavaScriptBridge.get_interface("window").oathRead(path)
+		if saved_text is String and not saved_text.is_empty():
+			var obj=Marshalls.base64_to_variant(saved_text,false)
+			if obj is Dictionary and obj.get("version")==1: return obj
 	if not FileAccess.file_exists(path): return {}
 	var f=FileAccess.open(path,FileAccess.READ)
 	if not f: return {}
@@ -147,14 +157,17 @@ func read_file(path:String) -> Dictionary:
 	return {}
 
 func write_file(path:String,value:Dictionary):
+	value.version=1
+	var backed_up=false
+	if OS.has_feature("web"):
+		backed_up=JavaScriptBridge.get_interface("window").oathWrite(path,Marshalls.variant_to_base64(value,false))
 	var f=FileAccess.open(path+".new",FileAccess.WRITE)
 	if f:
-		value.version=1
 		f.store_var(value,false)
 		f.close()
 		if DirAccess.rename_absolute(path+".new",path)==OK: return true
-	toast("Could not save this checkpoint")
-	return false
+	if not backed_up: toast("Could not save this checkpoint")
+	return backed_up
 
 func checkpoint(update_pos=true):
 	if update_pos and motion.grounded:
@@ -196,12 +209,26 @@ func relocate(p:Vector3):
 	region_time=0.42
 	city.visible=zone==0
 	sun.visible=zone==0
-	env.ambient_light_energy=0.66 if zone==0 else 0.39
+	env.ambient_light_energy=0.54 if zone==0 else 0.39
 	env.fog_light_color=Color("f7c198") if zone==0 else Color("235056")
 	env.fog_depth_end=155 if zone==0 else 52
 	env.background_mode=Environment.BG_SKY if zone==0 else Environment.BG_COLOR
 	env.background_color=Color("152532")
+	hour()
 	refresh_context()
+
+func hour():
+	var part=0 if index<5 else (1 if index<10 else (2 if index<14 else (3 if index<19 else 4)))
+	var grade=[Color("ffffff"),Color("ffb689"),Color("b27d95"),Color("525374"),Color("fc9678")][part]
+	sun.light_color=[Color("ffdbab"),Color("ffb478"),Color("e08162"),Color("9fb5ff"),Color("ffb88a")][part]
+	sun.light_energy=[1.07,0.96,0.83,0.59,1.08][part]
+	sun.rotation_degrees=Vector3([-32,-22,-14,-44,-19][part], [145,146,153,155,32][part],0)
+	if zone==0:
+		env.fog_light_color=Color("f7c198")*grade
+		env.ambient_light_color=[Color("bfcee8"),Color("a7bddf"),Color("a3a9d2"),Color("8993c4"),Color("a7b3d1")][part]
+	else: env.ambient_light_color=Color("c7d4ee")
+	env.sky.sky_material.set_shader_parameter("tint",grade)
+	env.sky.sky_material.set_shader_parameter("dawn",part==4)
 
 func region(p:Vector3) -> int:
 	return 1 if p.y< -4 else (2 if p.x>75 else 0)
@@ -212,12 +239,13 @@ func step() -> Dictionary:
 func max_hp() -> int: return 6+2*data.coat
 
 func setup_step():
+	hour()
 	if is_instance_valid(target): target.queue_free()
 	target=null
 	var s=step()
 	match s.type:
 		"talk","rescue":
-			target=actor(s.get("npc","civilian"),s.pos,index)
+			target=actor(s.get("npc","civilian"),s.pos,1 if s.type=="rescue" or s.get("npc")=="civilian" else 0)
 		"inspect","steal":
 			target=props.make("inspect",s.pos)
 	watch.objective()
@@ -432,6 +460,7 @@ func _process(dt):
 	time+=dt
 	section_time+=dt
 	if hero and mode in ["play","dialogue","choice","dead"]:
+		if zone==0: siege.drift(dt,hero.position)
 		motion.animate(dt)
 		orbit(dt)
 	ui.queue_redraw()
@@ -473,7 +502,8 @@ func orbit(dt:float):
 	var end=focus
 	for i in range(1,23):
 		var q=focus+arm*(float(i)/22)
-		if zone!=0 and q.distance_to(motion.bounds(q,0.24))>0.02: break
+		if zone!=0 and q.distance_to(motion.bounds(q,0.98))>0.02: break
+		if motion.obstructed(q,true): break
 		if q.y<motion.height(q)+0.28: break
 		end=q
 	if end.distance_to(focus)<0.26: end=focus+v*0.28

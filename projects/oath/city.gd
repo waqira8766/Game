@@ -183,6 +183,7 @@ func _house(center: Vector3,h: float) -> void:
 	frame = Transform3D(Basis.IDENTITY,center)
 	var a := Vector3(-8.42,h,8.42)
 	_q(a,a+X*16.84,a+(X-Z)*16.84,a-Z*16.84,roof,PAVING,3,3)
+	_terrace(center,h,cloth,royal)
 	for side in 4:
 		var basis := Basis(U,PI*.5*side)
 		frame = Transform3D(basis,center+basis.z*9)
@@ -234,6 +235,75 @@ func _house(center: Vector3,h: float) -> void:
 	occ.occluder = bounds
 	occ.position = center+U*h*.5
 	add_child(occ)
+
+# Open axial routes between the roof gardens. Each quarter has its own skyline.
+func _terrace(center:Vector3,h:float,cloth:Color,royal:bool):
+	var ix=roundi(center.x/24)
+	var iz=roundi(center.z/24)
+	var district=posmod(ix*5+iz*3,7)
+	var base=U*h
+	if royal or district==3:
+		for i in 16:
+			var a=_radial(i*TAU/16)
+			var b=_radial((i+1)*TAU/16)
+			var p=base+U*.018
+			_q(p+a*3.1,p+b*3.1,p+b*2.7,p+a*2.7,Color.WHITE,MOSAIC)
+			_q(p+a*2.6,p+b*2.6,p+(a+b)*.64,p+a*2.6,cloth)
+	for s in [-1,1]:
+		var corner=base+X*6.7*s+Z*6*signf(float(s if district%2 else -s))
+		if district in [0,4] or royal:
+			_turn(corner,0,.24,1.54,1.54,IVORY,12)
+			_turn(corner,.24,.25,1.54,0,GOLD,12)
+			_cupola(corner+U*.25,1.4,SEA)
+		else:
+			_pot(corner)
+			_tree(corner+U*.33,3.8 if district%2 else 4.85,OLIVE if district%2 else CYPRESS)
+			for j in 3:
+				var pot=corner-X*(1.3+.9*j)*s
+				_turn(pot,0,.75,.28,.45,Color("be6450"),8)
+				_turn(pot,.75,1.1,.45,.16,Color("bc724a"),8)
+				_turn(pot,1.1,1.18,.21,.21,GOLD,8)
+				_turn(pot,1.17,1.18,.20,0,DARK,8)
+		var post=base+X*7.9*s-Z*7.9
+		if district in [1,2,6] or royal:
+			_turn(post,0,4.35,.094,.055,WOOD,8)
+			_turn(post,4.3,4.62,.12,0,GOLD,8)
+			for k in 6:
+				var d=post+U*4.18+Vector3(.32*k,-k*.063,.16*sin(k*1.6))
+				var e=post+U*4.18+Vector3(.32*(k+1),-(k+1)*.063,.16*sin((k+1)*1.6))
+				var edge=U*(.56 if k>3 else .85)
+				_q(d-edge,e-edge,e,d,cloth)
+				_q(e-edge,d-edge,d,e,cloth)
+		if s==1 and ix<2:
+			var a=Vector3(8.7,h,-6)
+			var b=Vector3(15.3,height_at(center.x+24,center.z),-6)
+			for k in 14:
+				var t=k/14.
+				var v=(k+1)/14.
+				var p=a.lerp(b,t)-U*sin(PI*t)*1.1
+				var q=a.lerp(b,v)-U*sin(PI*v)*1.1
+				_q(p-U*.04,q-U*.04,q,p,WOOD)
+				var tip=p.lerp(q,.5)-U*.55
+				var tint=cloth if k%2 else IVORY
+				_q(tip,q,p,tip,tint)
+				_q(tip,p,q,tip,tint)
+	if not royal:
+		for i in 3:
+			var p=base+U*.017+Vector3(-6.7+1.62*i,0,2.4)
+			_q(p,p+X*1.52,p+X*1.52-Z*3,p-Z*3,cloth if i!=1 else IVORY,MOSAIC,1,2)
+	# Crenellated side parapets mark the runways rather than boxing them in.
+	for j in 4:
+		var rot=Basis(U,j*PI*.5)
+		frame=Transform3D(rot,center+rot.z*8.15)
+		for s in [-1,1]:
+			var x=s*6.32
+			_ledge(x,h,4.9,.27,.54,IVORY)
+			for i in 4:
+				_ledge(x-2.08+1.39*i,h+.25,.38,.54,.52,IVORY)
+			_ledge(x,h+.78,4.96,.14,.57,IVORY)
+			_panel(x,h+.73,.58,4.9,.073,GOLD)
+			_q(Vector3(x+2.45,h,0),Vector3(x-2.45,h,0),Vector3(x-2.45,h+.28,0),Vector3(x+2.45,h+.28,0),IVORY)
+			_q(Vector3(x+2.46,h+.78,0),Vector3(x-2.46,h+.78,0),Vector3(x-2.46,h+.92,0),Vector3(x+2.46,h+.92,0),IVORY)
 
 func _arch(x: float,y: float,w: float,h: float,door: bool,trim: Color,cloth: Color,shutters: bool) -> void:
 	var r := w*.5
@@ -394,8 +464,9 @@ func _basilica() -> void:
 		_turn(wing,-3,13,6.35,6.35,IVORY,12,WALL)
 		_cupola(wing+U*13,6.36,SEA)
 	for s in [-1,1]:
-		_spire(Vector3(s*26,0,11),35,1.66)
-		_spire(Vector3(s*19,0,-17),42,1.52)
+		var tower=Vector3(s*24,0,8)
+		_turn(tower,-2,19,4,3.6,IVORY,8,WALL)
+		_cupola(tower+U*19,3.75,SEA)
 	_flush(masonry,"Sanctuary",154)
 
 func _aqueduct() -> void:

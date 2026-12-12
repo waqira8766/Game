@@ -1,0 +1,119 @@
+UI: movement/reset stub
+3e81574cb833b0b16975a148f6bb24851ac73473b7435ece142c3d941e0a58e0 game
+138eae971903238136510072043e6f162e4da1d93ba990baac927d9393f3d1cd story
+8847f2008216f1f81b5e6f3345fb6f8476f036c9da49bb98b63e3a934cc1576e traverse
+e8b1f5dc436ce88bf42136ba857d053c3ad8073ed902c8d288e7a91ef5f94599 watch
+71391d171d0717318e418dc5125c1fce7a95b043cff71cd7b651412e9aa3d405 interface
+a86b09e638d385a62463197c8210d77500fd5c880afe39de7438bde8cd7cf637 test/test_logic
+$ godot --headless --path /tmp/opencode/oath-tests/tmpbh906mi1/oath --import --quiet -- --qa
+
+exit=0 error_lines=0
+$ godot --headless --path /tmp/opencode/oath-tests/tmpbh906mi1/oath --quit-after 60 --verbose -- --qa
+WorkerThreadPool: 4 threads, 1 max low-priority.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://main.tscn remapped: res://main.tscn
+Loading resource: res://game.gd remapped: res://game.gd
+Completed load for: 'res://game.gd' remapped 'res://game.gd' at thread -1
+Completed load for: 'res://main.tscn' remapped 'res://main.tscn' at thread -1
+Loading resource: res://story.gd remapped: res://story.gd
+Completed load for: 'res://story.gd' remapped 'res://story.gd' at thread -1
+Loading resource: res://score/click.ogg remapped: res://score/click.ogg
+Loading resource: res://.godot/imported/click.ogg-56e4b0a9c9238fac60737845d53bafc5.oggvorbisstr remapped: res://.godot/imported/click.ogg-56e4b0a9c9238fac60737845d53bafc5.oggvorbisstr
+Completed load for: 'res://score/click.ogg' remapped 'res://score/click.ogg' at thread -1
+Loading resource: res://score/step.ogg remapped: res://score/step.ogg
+Loading resource: res://.godot/imported/step.ogg-be20a95c4c3147c536239524aea62460.oggvorbisstr remapped: res://.godot/imported/step.ogg-be20a95c4c3147c536239524aea62460.oggvorbisstr
+Completed load for: 'res://score/step.ogg' remapped 'res://score/step.ogg' at thread -1
+Loading resource: res://score/land.ogg remapped: res://score/land.ogg
+Loading resource: res://.godot/imported/land.ogg-52b1021a051719391fdffb8616b817fb.oggvorbisstr remapped: res://.godot/imported/land.ogg-52b1021a051719391fdffb8616b817fb.oggvorbisstr
+Completed load for: 'res://score/land.ogg' remapped 'res://score/land.ogg' at thread -1
+Loading resource: res://score/roll.ogg remapped: res://score/roll.ogg
+Loading resource: res://.godot/imported/roll.ogg-12d4a08970187336b7bff480c2f136a0.oggvorbisstr remapped: res://.godot/imported/roll.ogg-12d4a08970187336b7bff480c2f136a0.oggvorbisstr
+Completed load for: 'res://score/roll.ogg' remapped 'res://score/roll.ogg' at thread -1
+Loading resource: res://score/hit.ogg remapped: res://score/hit.ogg
+Loading resource: res://.godot/imported/hit.ogg-408629af0a9c053d045af9a4fe54f3f5.oggvorbisstr remapped: res://.godot/imported/hit.ogg-408629af0a9c053d045af9a4fe54f3f5.oggvorbisstr
+Completed load for: 'res://score/hit.ogg' remapped 'res://score/hit.ogg' at thread -1
+Loading resource: res://score/swing.ogg remapped: res://score/swing.ogg
+Loading resource: res://.godot/imported/swing.ogg-c379d423dcdb1121d6b6b33c1ef2e9a8.oggvorbisstr remapped: res://.godot/imported/swing.ogg-c379d423dcdb1121d6b6b33c1ef2e9a8.oggvorbisstr
+Completed load for: 'res://score/swing.ogg' remapped 'res://score/swing.ogg' at thread -1
+Loading resource: res://score/parry.ogg remapped: res://score/parry.ogg
+Loading resource: res://.godot/imported/parry.ogg-e4aa133558a4238f1cfb2e9325645c62.oggvorbisstr remapped: res://.godot/imported/parry.ogg-e4aa133558a4238f1cfb2e9325645c62.oggvorbisstr
+Completed load for: 'res://score/parry.ogg' remapped 'res://score/parry.ogg' at thread -1
+Loading resource: res://score/alert.ogg remapped: res://score/alert.ogg
+Loading resource: res://.godot/imported/alert.ogg-df543bfcbb362f14b706b6e0b082f403.oggvorbisstr remapped: res://.godot/imported/alert.ogg-df543bfcbb362f14b706b6e0b082f403.oggvorbisstr
+Completed load for: 'res://score/alert.ogg' remapped 'res://score/alert.ogg' at thread -1
+Loading resource: res://score/coin.ogg remapped: res://score/coin.ogg
+Loading resource: res://.godot/imported/coin.ogg-0fe60962ff32b8dde46af58e1e135550.oggvorbisstr remapped: res://.godot/imported/coin.ogg-0fe60962ff32b8dde46af58e1e135550.oggvorbisstr
+Completed load for: 'res://score/coin.ogg' remapped 'res://score/coin.ogg' at thread -1
+Loading resource: res://score/death.ogg remapped: res://score/death.ogg
+Loading resource: res://.godot/imported/death.ogg-232c4e51d6154fb1816f9d0eb4666aaf.oggvorbisstr remapped: res://.godot/imported/death.ogg-232c4e51d6154fb1816f9d0eb4666aaf.oggvorbisstr
+Completed load for: 'res://score/death.ogg' remapped 'res://score/death.ogg' at thread -1
+Loading resource: res://score/secret.ogg remapped: res://score/secret.ogg
+Loading resource: res://.godot/imported/secret.ogg-17a18b303b3d72e4c82c93c0297494bf.oggvorbisstr remapped: res://.godot/imported/secret.ogg-17a18b303b3d72e4c82c93c0297494bf.oggvorbisstr
+Completed load for: 'res://score/secret.ogg' remapped 'res://score/secret.ogg' at thread -1
+Loading resource: res://score/quest.ogg remapped: res://score/quest.ogg
+Loading resource: res://.godot/imported/quest.ogg-d0a441d46e5c6de00d07bb49175c9524.oggvorbisstr remapped: res://.godot/imported/quest.ogg-d0a441d46e5c6de00d07bb49175c9524.oggvorbisstr
+Completed load for: 'res://score/quest.ogg' remapped 'res://score/quest.ogg' at thread -1
+Loading resource: res://score/leap.ogg remapped: res://score/leap.ogg
+Loading resource: res://.godot/imported/leap.ogg-618cf016a248d08680c7489ef08f68a5.oggvorbisstr remapped: res://.godot/imported/leap.ogg-618cf016a248d08680c7489ef08f68a5.oggvorbisstr
+Completed load for: 'res://score/leap.ogg' remapped 'res://score/leap.ogg' at thread -1
+Loading resource: res://score/door.ogg remapped: res://score/door.ogg
+Loading resource: res://.godot/imported/door.ogg-e30d6517f01b99b1a971c8f621f4ebf2.oggvorbisstr remapped: res://.godot/imported/door.ogg-e30d6517f01b99b1a971c8f621f4ebf2.oggvorbisstr
+Completed load for: 'res://score/door.ogg' remapped 'res://score/door.ogg' at thread -1
+Loading resource: res://score/end.ogg remapped: res://score/end.ogg
+Loading resource: res://.godot/imported/end.ogg-aad82a68d04bd2620a3c17137ac4b19e.oggvorbisstr remapped: res://.godot/imported/end.ogg-aad82a68d04bd2620a3c17137ac4b19e.oggvorbisstr
+Completed load for: 'res://score/end.ogg' remapped 'res://score/end.ogg' at thread -1
+Loading resource: res://score/oath.ogg remapped: res://score/oath.ogg
+Loading resource: res://.godot/imported/oath.ogg-f749e36093fbab82f896951efd122420.oggvorbisstr remapped: res://.godot/imported/oath.ogg-f749e36093fbab82f896951efd122420.oggvorbisstr
+Completed load for: 'res://score/oath.ogg' remapped 'res://score/oath.ogg' at thread -1
+Loading resource: res://score/pulse.ogg remapped: res://score/pulse.ogg
+Loading resource: res://.godot/imported/pulse.ogg-64410d4fd77315934e35dc2a2d9896d8.oggvorbisstr remapped: res://.godot/imported/pulse.ogg-64410d4fd77315934e35dc2a2d9896d8.oggvorbisstr
+Completed load for: 'res://score/pulse.ogg' remapped 'res://score/pulse.ogg' at thread -1
+Loading resource: res://score/wind.ogg remapped: res://score/wind.ogg
+Loading resource: res://.godot/imported/wind.ogg-3f440e5e93d38b2d1a875707f983395b.oggvorbisstr remapped: res://.godot/imported/wind.ogg-3f440e5e93d38b2d1a875707f983395b.oggvorbisstr
+Completed load for: 'res://score/wind.ogg' remapped 'res://score/wind.ogg' at thread -1
+Loading resource: res://evening.gdshader remapped: res://evening.gdshader
+Completed load for: 'res://evening.gdshader' remapped 'res://evening.gdshader' at thread -1
+Loading resource: res://interface.gd remapped: res://interface.gd
+Completed load for: 'res://interface.gd' remapped 'res://interface.gd' at thread -1
+OATH_READY
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 6 resources still in use at exit.
+   at: clear (core/io/resource.cpp:817)
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Leaked instance: OggPacketSequence:9223372069134140985 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372069150918202 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372069369022013 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372069385799230 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372069603903041 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372069620680258 - Reference count: 1
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372069721343555 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372069738120772 - Reference count: 1
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372069754897989 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372069771675206 - Reference count: 1
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372069788452423 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372069805229640 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Resource still in use: res://score/oath.ogg::OggPacketSequence_x06rh (OggPacketSequence)
+Resource still in use: res://score/oath.ogg (AudioStreamOggVorbis)
+Resource still in use: res://score/pulse.ogg::OggPacketSequence_cxvfq (OggPacketSequence)
+Resource still in use: res://score/pulse.ogg (AudioStreamOggVorbis)
+Resource still in use: res://score/wind.ogg::OggPacketSequence_jq14w (OggPacketSequence)
+Resource still in use: res://score/wind.ogg (AudioStreamOggVorbis)
+Orphan StringName: Master (static: 0, total: 6)
+StringName: 1 unclaimed string names at exit.
+
+exit=0 error_lines=1

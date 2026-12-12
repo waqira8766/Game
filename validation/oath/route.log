@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OATH_READY
+PASS Controller advance dialogue (0.0, 7.0, 41.0)
+PASS Skip prologue play (0.0, 7.0, 41.0)
+PASS Jump and catch the north ledge play (0.0, 7.783336, 33.03008)
+PASS Pull up over the first lane play (0.0, 8.0, 25.67007)
+PASS Meet Markos with keyboard dialogue (0.0, 8.0, 25.09924)
+PASS Advance mission and save play (0.0, 8.0, 25.09924)
+PASS Cross the western gap play (-17.68501, 5.0, 24.70173)
+PASS Examine first house dialogue (-23.64833, 5.0, 24.70173)
+PASS Red Wool unlocked play (-23.64833, 5.0, 24.70173)
+PASS Switch back to controller pause (-23.64833, 5.0, 24.70173)
+PASS Persist both objective rewards play (-23.64833, 5.0, 24.70173)
+ROUTE failures=0

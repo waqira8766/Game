@@ -9,6 +9,10 @@
 
 The city, cast, interiors, 24 objectives, score, menus and controls are integrated. The first 49 MiB single-threaded Web build exported and the native Compatibility run produced title, gameplay and menu stills. The camera test revealed a blocked archive entrance view. Next pass: camera collision, rooftop silhouettes, gameplay regression checks and browser QA. Runtime uses GDScript state, dialogue and camera control rather than plugin dependencies. Keep publishing manual; no new publication is authorized.
 
+### Production checkpoint 2
+
+Added terrace gardens, roof lanes, cloth pennants, smoke, birds and time-of-night grading. Recessed both interior doorways and constrained camera travel. Distant patrols now lose alert. Headless shutdown no longer leaves playing Ogg resources. GUT passed 11 tests / 2,279 assertions with five scripted routes and all four endings. `scripts/oath_route.gd` completes the two opening objectives via input events. `scripts/oath_run.gd` steers Leon from the opening through The Long Rope without teleportation (236.65 simulated seconds with perfect sprinting and dialogue advanced immediately, no deaths). This is an automated speedrun, not player pacing. Web prefs/checkpoints use a synchronous local mirror alongside `user://` for refresh resilience.
+
 ---
 
 ## 1. Machine

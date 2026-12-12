@@ -37,9 +37,27 @@ func bounds(p:Vector3, pad:float=0.45) -> Vector3:
 
 func solid(p:Vector3) -> bool:
 	if height(p)>p.y+0.12: return true
+	if obstructed(p): return true
 	if g.zone==0 and p.y<1.05:
 		for v in g.crates:
 			if absf(p.x-v.x)<1.07 and absf(p.z-v.z)<1.07: return true
+	return false
+
+func obstructed(p:Vector3,cam=false) -> bool:
+	if g.zone==1:
+		var dx=absf(fposmod(p.x,8)-4)
+		var dz=absf(fposmod(p.z,6)-3)
+		if dx*dx+dz*dz<0.82: return true
+		if absf(p.x)<1.68 and p.z>23.75: return true
+	elif g.zone==2:
+		if absf(p.x-92)>7.1 or p.z>6.76 and absf(p.x-92)<1.68: return true
+	elif p.y<3.8:
+		for i in 2:
+			var door:Vector3=g.DOORS[i]+Vector3.RIGHT*2.53
+			if absf(door.x-p.x)<0.7 and absf(door.z-p.z)<1.65: return true
+		if cam:
+			for s in g.SHOPS:
+				if absf(s.x-p.x)<1.9 and absf(s.z-p.z)<1.25: return true
 	return false
 
 func can_dive() -> bool:
@@ -126,7 +144,7 @@ func tick(dt:float,stick:Vector2):
 		if rise>0.3 and (grounded or rise<2.8):
 			begin("climb",Vector3(ahead.x,height(ahead),ahead.z),0.42+rise*0.16)
 			return
-		if grounded and solid(ahead):
+		if grounded and solid(ahead) and not obstructed(ahead):
 			var end=bounds(p+dir*3.25)
 			if not solid(end):
 				begin("vault",end,0.49)
@@ -153,7 +171,7 @@ func tick(dt:float,stick:Vector2):
 		if not grounded and top>p.y and top-p.y<=2.25 and move.length()>0.1:
 			begin("hang",Vector3(ahead.x,top,ahead.z),1.0)
 			return
-		if sprint and grounded and top<=p.y and move.length()>0.1 and not solid(bounds(p+dir*3.25)):
+		if sprint and grounded and top<=p.y and move.length()>0.1 and not obstructed(next) and not solid(bounds(p+dir*3.25)):
 			begin("vault",bounds(p+dir*3.25),0.5)
 			return
 		next.x=p.x

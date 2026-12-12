@@ -305,7 +305,16 @@ func tick(dt:float):
 		var d=n.position.distance_to(g.hero.position)
 		n.visible=a.zone==g.zone and d<42 and a.dead<7
 		n.process_mode=Node.PROCESS_MODE_INHERIT if n.visible else Node.PROCESS_MODE_DISABLED
-		if not n.visible: continue
+		if not n.visible:
+			if a.state!="patrol":
+				a.time-=dt
+				a.wind=0
+				a.visible=false
+				if a.time<=0:
+					a.state="patrol"
+					a.meter=0
+					a.think=0
+			continue
 		if a.hp<=0:
 			a.dead+=dt
 			n.act("dead")
