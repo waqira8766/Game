@@ -201,3 +201,14 @@ astra-env/
 **Documented exceptions:** LimboAI headless editor import crash; Mixamo/Freesound unavailable; Quaternius Drive packs unavailable; native audio unverified audibly; GPU-only paths unsupported; software-render performance low.
 
 No untested component is marked working in this document.
+
+---
+
+## 13. Git persistence
+
+- Local git repository initialized at `/kaggle/working/astra-env` on branch `main`.
+- `origin` configured to `https://github.com/waqira8766/Game.git` (the assumed connected target). **No fetch/push has been performed.**
+- First commits: environment docs/scripts, then validation evidence.
+- `.gitignore` excludes `tools/`, `repos/`, `plugins/`, skill checkouts, `assets/`, `cache/`, `logs/`, `.godot/`, `build/`, archives, and secrets.
+- To change the target: `git remote set-url origin <url>`.
+- To publish when authorized: review `git status`, then `git push -u origin main`.

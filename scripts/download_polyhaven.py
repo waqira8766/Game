@@ -3,7 +3,7 @@
 import json, hashlib, os, sys, urllib.request
 from pathlib import Path
 
-OUT = Path("/kaggle/working/astra-env/assets/polyhaven")
+OUT = Path(os.environ.get("ASTRA_ENV", "/kaggle/working/astra-env")) / "assets/polyhaven"
 OUT.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "AstraEnv/1.0 (Kaggle CPU workspace)"}
 

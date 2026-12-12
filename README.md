@@ -44,3 +44,5 @@ Key limitations (details in `VALIDATION.md`):
 - Software-rendered HTML5 runs at ~1 FPS for the 62 MB smoke build; this is not a GPU performance measurement.
 
 The workspace intentionally keeps third-party repositories and assets outside git. See `.gitignore`.
+
+**Git:** local `main` has commits for the environment and validation evidence. `origin` points at `https://github.com/waqira8766/Game.git`; nothing has been pushed. Change the remote with `git remote set-url origin <url>` if that is not the intended target.

@@ -4,6 +4,8 @@
 **Machine:** 4 vCPU Xeon, 31 GiB RAM, **no GPU**, Ubuntu 24.04.5, Mesa llvmpipe / Chromium SwiftShader.
 **Verdict:** The production toolchain is **usable end-to-end on CPU only**. Every item marked ✅ below was actually executed. Items marked ⚠️ are documented limitations, not claims of success.
 
+Key evidence is mirrored in `validation/` (browser test JSON, MCP handshakes, import log, screenshots). Raw logs remain in `logs/`.
+
 ---
 
 ## 1. Test matrix

@@ -4,7 +4,7 @@ import json, os, shutil, subprocess, sys
 from pathlib import Path
 from collections import Counter, defaultdict
 
-ASSETS = Path("/kaggle/working/astra-env/assets")
+ASSETS = Path(os.environ.get("ASTRA_ENV", "/kaggle/working/astra-env")) / "assets"
 fixes, missing, errors = [], defaultdict(list), []
 
 # 1) Copy referenced textures beside Quaternius .gltf files when the pack ships them in ../Textures.
