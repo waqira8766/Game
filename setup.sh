@@ -140,7 +140,7 @@ clone_at() {
   else
     git init -q "$dest"
     git -C "$dest" remote add origin "$url"
-    GIT_TERMINAL_PROMPT=0 git -C "$dest" fetch --depth 1 origin "$ref"
+    GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 git -C "$dest" fetch --depth 1 origin "$ref"
     git -C "$dest" checkout -q FETCH_HEAD
   fi
 }
