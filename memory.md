@@ -3,7 +3,11 @@
 **Last verified:** 2026-12-12 04:55 UTC
 **Workspace:** `/kaggle/working/astra-env`
 **Status:** READY for Godot production on CPU-only Kaggle, with the documented exceptions in `VALIDATION.md`.
-**Game development:** not started. This workspace contains environment, assets, references, plugin sources and smoke tests only.
+**Production:** `projects/oath/` — The Forgotten Oath, original Godot 4.8 campaign. Setup notes below are historical.
+
+### Production checkpoint 1
+
+The city, cast, interiors, 24 objectives, score, menus and controls are integrated. The first 49 MiB single-threaded Web build exported and the native Compatibility run produced title, gameplay and menu stills. The camera test revealed a blocked archive entrance view. Next pass: camera collision, rooftop silhouettes, gameplay regression checks and browser QA. Runtime uses GDScript state, dialogue and camera control rather than plugin dependencies. Keep publishing manual; no new publication is authorized.
 
 ---
 

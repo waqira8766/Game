@@ -1,0 +1,71 @@
+name: The Forgotten Oath · Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish this build to GitHub Pages (default branch only)
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install official Godot 4.8 and matching Web templates
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/4.8-stable
+          for file in Godot_v4.8-stable_linux.x86_64.zip Godot_v4.8-stable_export_templates.tpz; do
+            curl --fail --location --retry 3 --silent --show-error -O "$base/$file"
+          done
+          sha512sum -c - <<'SUMS'
+          3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b  Godot_v4.8-stable_linux.x86_64.zip
+          1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307  Godot_v4.8-stable_export_templates.tpz
+          SUMS
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          install -Dm755 Godot_v4.8-stable_linux.x86_64 "$RUNNER_TEMP/bin/godot"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          templates="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$templates"
+          unzip -jq Godot_v4.8-stable_export_templates.tpz 'templates/web*.zip' templates/version.txt -d "$templates"
+          test -s "$templates/web_nothreads_release.zip"
+      - name: Import and export Web release
+        working-directory: projects/oath
+        shell: bash
+        run: |
+          godot --version | grep '^4\.8\.stable\.official\.'
+          mkdir -p build/web
+          godot --headless --import 2>&1 | tee "$RUNNER_TEMP/import.log"
+          godot --headless --export-release Web build/web/index.html 2>&1 | tee "$RUNNER_TEMP/export.log"
+          if grep -E 'SCRIPT ERROR:|^ERROR:' "$RUNNER_TEMP"/{import,export}.log; then
+            exit 1
+          fi
+      - run: python3 scripts/oath_pages.py --stage
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: projects/oath/.godot/oath-pages
+
+  deploy:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: github-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

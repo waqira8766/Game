@@ -50,3 +50,9 @@ secrets/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# The game is self-contained, including its curated runtime art and Pages plugin.
+!projects/oath/**/*.glb
+!projects/oath/**/*.import
+!projects/oath/addons/
+projects/oath/addons/gut/

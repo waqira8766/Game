@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+<g fill="none" stroke="#f1ce89" stroke-width="2">
+<path d="M80 3 L145 80 80 157 15 80Z M80 18 L137 80 80 142 23 80Z"/>
+<circle cx="80" cy="80" r="52" stroke-dasharray="2 5"/>
+<path d="M35 90Q80 13 125 90L80 121Z M35 90H125 M45 81H115"/>
+<path d="M80 33L87 70 80 81 73 70Z M80 135L73 100 80 90 87 100Z" fill="#f1ce89"/>
+<path d="M80 6V33 M80 135V154 M11 80H35 M125 80H149"/>
+</g></svg>

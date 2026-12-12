@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Forgotten Oath</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#09171f">
+<meta name="mobile-web-app-capable" content="yes">
+$GODOT_HEAD_INCLUDE
+<style>
+*{margin:0;box-sizing:border-box} body{background:#09171f;color:#f6e8cd;overflow:hidden;touch-action:none;overscroll-behavior:none}
+canvas{display:block;outline:none;width:100vw;height:100dvh}
+#veil,#turn{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 54%,#284048,#0e202b 48%,#050c12 90%);transition:opacity .55s;pointer-events:none}
+#veil:before,#veil:after{content:'';position:absolute;inset:4vh 3vw;border:1px solid #d5b47439}
+#veil:after{inset:calc(4vh + 4px) calc(3vw + 4px);border-color:#d5b4741f}
+svg{margin:0 auto 4vh;width:16vh;animation:light 3s ease-in-out infinite alternate}
+@keyframes light{from{filter:drop-shadow(0 0 4px #ffb34e33)}to{filter:drop-shadow(0 0 16px #ffb34eaa)}}
+small,p{font:500 clamp(10px,1.55vh,16px) system-ui;letter-spacing:.34em;color:#e3c18d}
+h1{font:normal min(5.3vh,5vw) Georgia,serif;letter-spacing:.14em;text-transform:uppercase;margin:2.5vh auto 7vh}
+progress{display:block;width:28vw;height:2px;appearance:none;border:0;margin:0 auto 2vh}
+progress::-webkit-progress-bar{background:#45606b}progress::-webkit-progress-value{background:#e2bf86}progress::-moz-progress-bar{background:#e2bf86}
+#turn{display:none} @media(orientation:portrait){#turn{display:grid;font:20px Georgia;line-height:2}}
+</style></head>
+<body><canvas tabindex="0" id="canvas" oncontextmenu="return false">WebGL 2 is required.</canvas>
+<div id="veil"><svg viewBox="0 0 160 160" fill="none" stroke="#edca89" stroke-width="2"><path d="M80 3L145 80 80 157 15 80Z M80 18L137 80 80 142 23 80Z M35 90Q80 13 125 90L80 121Z M35 90H125 M45 81H115"/><circle cx="80" cy="80" r="52" stroke-dasharray="2 5"/><path d="M80 33L87 70 80 81 73 70Z M80 135L73 100 80 90 87 100Z" fill="#edca89"/></svg>
+<small>CONSTANTINOPLE &nbsp; / &nbsp; 1453</small><h1>The Forgotten Oath</h1>
+<progress max="1"></progress><p id="notice">LOADING</p></div>
+<div id="turn">The Forgotten Oath<br>Rotate your device to landscape</div>
+<script src="$GODOT_URL"></script>
+<script>
+const config=$GODOT_CONFIG;
+const progress=document.querySelector('progress'), notice=document.querySelector('#notice');
+const fail=e=>{notice.textContent=String(e); console.error(e)};
+window.oathFullscreen=async()=>{
+ try {
+  if(document.fullscreenElement) return await document.exitFullscreen();
+  await document.documentElement.requestFullscreen({navigationUI:'hide'});
+  await screen.orientation.lock('landscape').catch(()=>{});
+ } catch(e){ console.warn("Fullscreen unavailable",e.message) }
+};
+window.oathReady=()=>{const v=document.querySelector('#veil');if(v){v.style.opacity=0;setTimeout(()=>v.remove(),600)}};
+const missing=Engine.getMissingFeatures({threads:$GODOT_THREADS_ENABLED});
+if(missing.length) fail(missing.join(', '));
+else new Engine(config).startGame({onProgress:(n,t)=>{
+ if(t){progress.value=n/t; notice.textContent=n===t?'ENTERING THE CITY':'LOADING   '+Math.floor(100*n/t)+'%'}
+}}).catch(fail);
+</script></body></html>
