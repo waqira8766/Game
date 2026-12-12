@@ -207,9 +207,8 @@ No untested component is marked working in this document.
 
 ## 13. Git persistence
 
-- Local git repository initialized at `/kaggle/working/astra-env` on branch `main`.
-- `origin` configured to `https://github.com/waqira8766/Game.git` (the assumed connected target). **No fetch/push has been performed.**
-- First commits: environment docs/scripts, then validation evidence.
-- `.gitignore` excludes `tools/`, `repos/`, `plugins/`, skill checkouts, `assets/`, `cache/`, `logs/`, `.godot/`, `build/`, archives, and secrets.
-- To change the target: `git remote set-url origin <url>`.
-- To publish when authorized: review `git status`, then `git push -u origin main`.
+- Local git repository at `/kaggle/working/astra-env` on branch `main`, tracking `origin/main`.
+- `origin`: `https://github.com/waqira8766/Game.git`.
+- **Pushed** after explicit authorization; first push was commit `d7e5769` (includes the earlier merge of the remote placeholder `README.md`). Check `git log` / `git ls-remote origin main` for the current head.
+- `.gitignore` excludes `tools/`, `repos/`, `plugins/`, skill checkouts, `assets/`, `cache/`, `logs/`, `.godot/`, `build/`, archives, and secrets. The GitHub tree is ~4.6 MB of docs/scripts/smoke source/evidence, not the 5.3 GB local payload.
+- The 5.3 GB payload is reproducible with `setup.sh` + `scripts/download_assets.sh`; third-party asset URLs and licenses are in `ASSET_LICENSE_MANIFEST.md`.

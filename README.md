@@ -2,7 +2,7 @@
 
 CPU-only Godot 4 production environment prepared on Kaggle for the upcoming AAA-inspired medieval action game.
 
-**Status:** READY with documented exceptions. **No game has been developed yet. No GitHub push has been made.**
+**Status:** READY with documented exceptions. **No game has been developed yet.** Docs, scripts, smoke-project source and validation evidence are pushed to [waqira8766/Game](https://github.com/waqira8766/Game).
 
 Start with:
 
@@ -45,4 +45,4 @@ Key limitations (details in `VALIDATION.md`):
 
 The workspace intentionally keeps third-party repositories and assets outside git. See `.gitignore`.
 
-**Git:** local `main` has commits for the environment and validation evidence. `origin` points at `https://github.com/waqira8766/Game.git`; nothing has been pushed. Change the remote with `git remote set-url origin <url>` if that is not the intended target.
+**Git:** `main` is pushed to `https://github.com/waqira8766/Game.git`. Only docs, scripts, smoke-project source and small validation evidence are tracked (4.6 MB). The 5.3 GB of local tools, cloned repos, plugins, assets, caches and build output remain intentionally excluded by `.gitignore`; they are reproducible from `setup.sh` and the manifests.
